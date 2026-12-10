@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Город рядом</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+      Город рядом
+    </div>
+    <span class="tab">Карта</span>
+    <span class="city">Бишкек, Кыргызстан</span>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <p class="eyebrow">Навигатор по Бишкеку</p>
+      <h1>Найдите адрес на карте</h1>
+      <p class="lead">Введите улицу, номер дома или название места.</p>
+
+      <label for="query" class="label">Поиск адреса</label>
+      <form id="search-form" class="search">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="query" type="text" placeholder="Например, проспект Чуй" autocomplete="off">
+        <button type="button" id="clear" class="clear" aria-label="Очистить" hidden>×</button>
+        <button type="submit" class="go" aria-label="Найти"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+
+      <div class="results-head">
+        <span>Результаты поиска</span>
+        <span id="count"></span>
+      </div>
+      <ul id="results" class="results"></ul>
+
+      <section class="where">
+        <h2>Где я нахожусь?</h2>
+        <p>Покажите своё положение на карте.</p>
+        <button id="locate-btn" class="lime">Моё местоположение</button>
+      </section>
+    </aside>
+
+    <section class="map-wrap">
+      <div id="map"></div>
+      <button id="home" class="chip">Бишкек · Центр</button>
+      <div class="controls">
+        <button id="zoom-in" aria-label="Приблизить">+</button>
+        <button id="zoom-out" aria-label="Отдалить">−</button>
+        <button id="locate-map" aria-label="Моё местоположение">◎</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Демонстрационный режим</span>
+    <span>Карта и поиск адресов</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
